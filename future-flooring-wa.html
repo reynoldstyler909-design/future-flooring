@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Flooring WA | Commercial Flooring Perth</title>
+<meta name="description" content="Perth's trusted commercial flooring specialists. Commercial fit-outs, vinyl, hybrid and carpet flooring across Western Australia.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0d0d0d;
+    --white: #f7f5f0;
+    --cream: #ede9e1;
+    --gold: #b8914f;
+    --gold-light: #d4aa72;
+    --dark: #1a1916;
+    --mid: #3a3835;
+    --muted: #7a776f;
+    --ff: 'Playfair Display', Georgia, serif;
+    --fs: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--fs);
+    background: var(--black);
+    color: var(--white);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,145,79,0.15);
+  }
+
+  .logo {
+    font-family: var(--ff);
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(247,245,240,0.65);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 0.55rem 1.35rem;
+    border-radius: 2px;
+    font-weight: 500 !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 3rem;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: var(--ff);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.08;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(247,245,240,0.6);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.75;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-outline {
+    border: 1px solid rgba(184,145,79,0.4);
+    color: var(--gold);
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); background: rgba(184,145,79,0.08); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--dark);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(184,145,79,0.04) 40px, rgba(184,145,79,0.04) 41px),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(184,145,79,0.04) 40px, rgba(184,145,79,0.04) 41px);
+  }
+
+  .hero-img-stack {
+    position: absolute;
+    inset: 2rem;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .floor-tile { border-radius: 2px; overflow: hidden; position: relative; }
+  .floor-tile.t1 { background: linear-gradient(135deg, #2a2318 0%, #3d3528 50%, #2e2a1f 100%); grid-row: 1; grid-column: 1 / 3; }
+  .floor-tile.t2 { background: linear-gradient(135deg, #1a2535 0%, #253548 50%, #1e2f43 100%); }
+  .floor-tile.t3 { background: linear-gradient(135deg, #252520 0%, #35352e 50%, #2a2a24 100%); }
+
+  .floor-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 80px);
+  }
+
+  .tile-label {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(247,245,240,0.45);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    gap: 2rem;
+  }
+
+  .stat { text-align: right; }
+  .stat-n { font-family: var(--ff); font-size: 1.8rem; color: var(--gold); line-height: 1; display: block; }
+  .stat-l { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(247,245,240,0.4); }
+
+  section { padding: 6rem 3rem; }
+
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: var(--ff);
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .services { background: var(--dark); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 4rem;
+    border: 1.5px solid rgba(184,145,79,0.12);
+  }
+
+  .service-card {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .service-card:hover { background: #131210; }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.35s ease;
+  }
+
+  .service-card:hover::before { height: 100%; }
+
+  .service-num {
+    font-family: var(--ff);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: rgba(184,145,79,0.1);
+    line-height: 1;
+    margin-bottom: 1rem;
+    transition: color 0.3s;
+  }
+
+  .service-card:hover .service-num { color: rgba(184,145,79,0.18); }
+
+  .service-name {
+    font-family: var(--ff);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  .gallery { background: var(--black); }
+
+  .gallery-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 260px 200px;
+    gap: 0.75rem;
+  }
+
+  .g-tile { border-radius: 2px; overflow: hidden; position: relative; }
+  .g-tile.large { grid-row: 1 / 3; }
+  .g-tile-inner { width: 100%; height: 100%; transition: transform 0.5s ease; }
+  .g-tile:hover .g-tile-inner { transform: scale(1.04); }
+
+  .g1 { background: linear-gradient(160deg, #2e2618, #4a3e28, #362e1e); }
+  .g2 { background: linear-gradient(140deg, #1e2a38, #2a3d52, #243146); }
+  .g3 { background: linear-gradient(140deg, #28241a, #3a3424, #2d291b); }
+  .g4 { background: linear-gradient(160deg, #1e1e18, #2e2e26, #242420); }
+  .g5 { background: linear-gradient(160deg, #2a1e18, #3e2c22, #30221a); }
+
+  .g-label {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(247,245,240,0.55);
+    background: rgba(0,0,0,0.4);
+    padding: 0.3rem 0.6rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .process { background: var(--dark); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: rgba(184,145,79,0.25);
+  }
+
+  .step { padding: 0 1.5rem; text-align: center; }
+
+  .step-dot {
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(184,145,79,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: var(--ff);
+    font-size: 1.1rem;
+    color: var(--gold);
+    background: var(--dark);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+
+  .step:hover .step-dot { background: var(--gold); color: var(--black); }
+  .step-title { font-family: var(--ff); font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  .quote-section { background: var(--gold); padding: 5rem 3rem; }
+
+  .quote-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .quote-left h2 { font-family: var(--ff); font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--black); margin-bottom: 1rem; }
+  .quote-left p { font-size: 1rem; color: rgba(13,13,13,0.65); line-height: 1.7; }
+
+  .quote-form { display: flex; flex-direction: column; gap: 0.9rem; }
+
+  .quote-form input,
+  .quote-form select,
+  .quote-form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-family: var(--fs);
+    font-size: 0.95rem;
+    border: 1.5px solid rgba(13,13,13,0.2);
+    border-radius: 2px;
+    background: rgba(247,245,240,0.9);
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .quote-form input:focus,
+  .quote-form select:focus,
+  .quote-form textarea:focus { border-color: var(--black); background: rgba(247,245,240,1); }
+
+  .quote-form input::placeholder,
+  .quote-form textarea::placeholder { color: rgba(13,13,13,0.4); }
+
+  .quote-form textarea { resize: none; height: 90px; }
+
+  .btn-submit {
+    background: var(--black);
+    color: var(--white);
+    padding: 1rem;
+    font-family: var(--fs);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.25rem;
+  }
+
+  .btn-submit:hover { background: var(--mid); }
+
+  .testimonials { background: var(--black); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 3.5rem;
+    border: 1.5px solid rgba(184,145,79,0.1);
+  }
+
+  .testi-card { background: var(--dark); padding: 2rem; }
+  .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .testi-text { font-size: 0.92rem; color: rgba(247,245,240,0.7); line-height: 1.75; font-style: italic; margin-bottom: 1.5rem; }
+  .testi-author { font-size: 0.82rem; font-weight: 500; color: var(--white); letter-spacing: 0.05em; }
+  .testi-loc { font-size: 0.78rem; color: var(--muted); }
+
+  footer {
+    background: #0a0a09;
+    padding: 4rem 3rem 2rem;
+    border-top: 1px solid rgba(184,145,79,0.12);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand .logo { display: block; margin-bottom: 1rem; font-size: 1.25rem; }
+  .footer-tagline { font-size: 0.88rem; color: var(--muted); line-height: 1.7; max-width: 240px; }
+  .footer-col h4 { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; font-size: 0.88rem; color: var(--muted); }
+  .contact-item { display: flex; gap: 0.6rem; margin-bottom: 0.75rem; font-size: 0.88rem; color: var(--muted); }
+  .contact-item strong { color: var(--white); min-width: 24px; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: rgba(122,119,111,0.6);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * { animation: fadeUp 0.7s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Future Flooring <span>WA</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Projects</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#quote" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Perth's Commercial Flooring Specialists</div>
+    <h1>Floors that <em>define</em> the space.</h1>
+    <p class="hero-sub">From corporate fit-outs to retail environments, we deliver precision-installed flooring that stands the test of time. Proudly serving Perth & WA.</p>
+    <div class="hero-btns">
+      <a href="#quote" class="btn-primary">Request a Free Quote</a>
+      <a href="#gallery" class="btn-outline">View Our Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pattern"></div>
+    <div class="hero-img-stack">
+      <div class="floor-tile t1"><div class="tile-label">Luxury vinyl plank</div></div>
+      <div class="floor-tile t2"><div class="tile-label">Commercial carpet</div></div>
+      <div class="floor-tile t3"><div class="tile-label">Hybrid flooring</div></div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">500+</span><span class="stat-l">Projects</span></div>
+      <div class="stat"><span class="stat-n">15+</span><span class="stat-l">Years exp.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-tag">What we do</div>
+  <h2>Specialist services<br>for every environment</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Commercial Fit-Outs</div>
+      <p class="service-desc">Full-scope flooring solutions for offices, retail spaces, hospitality venues, and industrial sites. We work with builders, project managers, and business owners to deliver on time and on spec.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Vinyl & Hybrid Flooring</div>
+      <p class="service-desc">Durable, waterproof, and visually striking — our vinyl and hybrid ranges suit high-traffic commercial spaces without compromising on aesthetics. Available in plank, tile, and sheet formats.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">Commercial Carpet</div>
+      <p class="service-desc">Broadloom and carpet tile solutions for offices, schools, hotels, and more. We source from leading manufacturers and offer professional installation with minimal downtime.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <div>
+      <div class="section-tag">Our work</div>
+      <h2>Recent projects</h2>
+    </div>
+    <a href="#quote" class="btn-outline">Start your project →</a>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-tile large"><div class="g-tile-inner g1"></div><div class="g-label">Perth CBD Office Fit-Out</div></div>
+    <div class="g-tile"><div class="g-tile-inner g2"></div><div class="g-label">Retail — Joondalup</div></div>
+    <div class="g-tile"><div class="g-tile-inner g3"></div><div class="g-label">Hybrid — Subiaco</div></div>
+    <div class="g-tile"><div class="g-tile-inner g4"></div><div class="g-label">Hotel Carpet — Fremantle</div></div>
+    <div class="g-tile"><div class="g-tile-inner g5"></div><div class="g-label">Vinyl — Osborne Park</div></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="section-tag">How it works</div>
+  <h2>Simple, professional,<br>no surprises</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-dot">01</div>
+      <div class="step-title">Free Consultation</div>
+      <p class="step-desc">We meet on-site or via call to understand your space, timeline, and budget requirements.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">02</div>
+      <div class="step-title">Detailed Quote</div>
+      <p class="step-desc">You receive a clear, itemised quote — no hidden costs, no vague estimates.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">03</div>
+      <div class="step-title">Expert Installation</div>
+      <p class="step-desc">Our experienced crew install to trade standard with minimal disruption to your business.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">04</div>
+      <div class="step-title">Final Walkthrough</div>
+      <p class="step-desc">We inspect every detail with you before sign-off. Your satisfaction is guaranteed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section" id="quote">
+  <div class="quote-inner">
+    <div class="quote-left">
+      <h2>Get a free, no-obligation quote</h2>
+      <p>Tell us about your project and we'll get back to you within 24 hours. Proudly servicing Perth metro and surrounding WA regions.</p>
+    </div>
+    <div class="quote-form">
+      <input type="text" placeholder="Your name" />
+      <input type="text" placeholder="Phone number" />
+      <input type="email" placeholder="Email address" />
+      <select>
+        <option value="" disabled selected>Service required</option>
+        <option>Commercial Fit-Out</option>
+        <option>Vinyl / Hybrid Flooring</option>
+        <option>Commercial Carpet</option>
+        <option>Multiple services</option>
+        <option>Not sure yet</option>
+      </select>
+      <textarea placeholder="Tell us about your project — location, size, timeline..."></textarea>
+      <button class="btn-submit" onclick="this.textContent='Request sent ✓'; this.style.background='#2a2a22';">Submit Request</button>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-tag">Client feedback</div>
+  <h2>What Perth businesses say</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Future Flooring transformed our office. The vinyl plank installation was done over a weekend — we came in Monday to a completely new space. Faultless work."</p>
+      <div class="testi-author">James M.</div>
+      <div class="testi-loc">Operations Manager, Perth CBD</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"We've used them across three of our retail sites now. Competitive pricing, excellent communication, and the carpet tiles in our Joondalup store still look brand new."</p>
+      <div class="testi-author">Sarah K.</div>
+      <div class="testi-loc">Retail Group, North Perth</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Professional from first contact to final walkthrough. They accommodated our tight schedule and the finish quality is exceptional. Highly recommend for any commercial project."</p>
+      <div class="testi-author">Daniel R.</div>
+      <div class="testi-loc">Project Manager, Fremantle</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Future Flooring <span>WA</span></a>
+      <p class="footer-tagline">Perth's trusted commercial flooring specialist. Quality installation, every time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li>Commercial Fit-Outs</li>
+        <li>Vinyl & Hybrid Flooring</li>
+        <li>Commercial Carpet</li>
+        <li>Floor Preparation</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li>About Us</li>
+        <li>Our Projects</li>
+        <li>Process</li>
+        <li>Get a Quote</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="contact-item"><strong>📍</strong> Perth, Western Australia</div>
+      <div class="contact-item"><strong>📞</strong> (08) XXXX XXXX</div>
+      <div class="contact-item"><strong>✉️</strong> info@futureflooringwa.com.au</div>
+      <div class="contact-item"><strong>🕐</strong> Mon–Fri, 7am–5pm</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Future Flooring WA. All rights reserved.</span>
+    <span>ABN: XX XXX XXX XXX</span>
+  </div>
+</footer>
+
+</body>
+</html>
